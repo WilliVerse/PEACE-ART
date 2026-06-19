@@ -1,0 +1,34 @@
+[workspace]
+members = [
+    "contracts/pixel_stellar",
+    "contracts/canvas_factory",
+    "contracts/canvas_nft",
+    "contracts/username_store",
+    "contracts/quests/pixel_quest",
+    "contracts/quests/rainbow_quest",
+    "contracts/quests/template_quest",
+    "contracts/quests/nft_quest",
+    "contracts/quests/hodl_quest",
+    "contracts/quests/faction_quest",
+    "contracts/quests/vote_quest",
+    "contracts/quests/authority_quest",
+    "contracts/quests/username_quest",
+]
+resolver = "2"
+
+[workspace.dependencies]
+soroban-sdk = { version = "21.7.6" }
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+[profile.release-with-logs]
+inherits = "release"
+debug-assertions = true

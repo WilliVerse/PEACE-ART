@@ -1,0 +1,18 @@
+[package]
+name = "rainbow-quest"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Quest: place pixels of N distinct colors in a single day to earn bonus pixels"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+testutils = ["soroban-sdk/testutils"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { version = "21.7.6", features = ["testutils"] }

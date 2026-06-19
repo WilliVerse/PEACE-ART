@@ -1,0 +1,18 @@
+[package]
+name = "username-store"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "On-chain username registry mapping Stellar addresses to display names"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+testutils = ["soroban-sdk/testutils"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { version = "21.7.6", features = ["testutils"] }

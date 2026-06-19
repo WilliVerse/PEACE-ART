@@ -1,191 +1,260 @@
-<div align="center">
-  <img src="resources/art-peace-logo/art-peace.jpg" alt="art_canvas" height="300"/>
+# PixelStellar
 
-  ***Collaborative art canvas on Starknet***
+> A collaborative, real-time pixel art canvas powered by Stellar Soroban smart contracts.
 
-  [![Check Workflow Status](https://github.com/keep-starknet-strange/art-peace/actions/workflows/check.yml/badge.svg)](https://github.com/keep-starknet-strange/art-peace/actions/workflows/check.yml)
-  [![Build Workflow Status](https://github.com/keep-starknet-strange/art-peace/actions/workflows/build.yml/badge.svg)](https://github.com/keep-starknet-strange/art-peace/actions/workflows/build.yml)
+PixelStellar is an on-chain social art game where thousands of users collectively paint a shared canvas, one pixel at a time. Inspired by Reddit's r/place, it combines real-time WebSocket collaboration with the transparency and permissionlessness of blockchain — now built on Stellar's Soroban smart contract platform.
 
-  [![Exploration_Team](https://img.shields.io/badge/Exploration_Team-29296E.svg?&style=for-the-badge&logo=data:image/svg%2bxml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJhIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODEgMTgxIj48ZGVmcz48c3R5bGU+LmJ7ZmlsbDojZmZmO308L3N0eWxlPjwvZGVmcz48cGF0aCBjbGFzcz0iYiIgZD0iTTE3Ni43Niw4OC4xOGwtMzYtMzcuNDNjLTEuMzMtMS40OC0zLjQxLTIuMDQtNS4zMS0xLjQybC0xMC42MiwyLjk4LTEyLjk1LDMuNjNoLjc4YzUuMTQtNC41Nyw5LjktOS41NSwxNC4yNS0xNC44OSwxLjY4LTEuNjgsMS44MS0yLjcyLDAtNC4yN0w5Mi40NSwuNzZxLTEuOTQtMS4wNC00LjAxLC4xM2MtMTIuMDQsMTIuNDMtMjMuODMsMjQuNzQtMzYsMzcuNjktMS4yLDEuNDUtMS41LDMuNDQtLjc4LDUuMThsNC4yNywxNi41OGMwLDIuNzIsMS40Miw1LjU3LDIuMDcsOC4yOS00LjczLTUuNjEtOS43NC0xMC45Ny0xNS4wMi0xNi4wNi0xLjY4LTEuODEtMi41OS0xLjgxLTQuNCwwTDQuMzksODguMDVjLTEuNjgsMi4zMy0xLjgxLDIuMzMsMCw0LjUzbDM1Ljg3LDM3LjNjMS4zNiwxLjUzLDMuNSwyLjEsNS40NCwxLjQybDExLjQtMy4xMSwxMi45NS0zLjYzdi45MWMtNS4yOSw0LjE3LTEwLjIyLDguNzYtMTQuNzYsMTMuNzNxLTMuNjMsMi45OC0uNzgsNS4zMWwzMy40MSwzNC44NGMyLjIsMi4yLDIuOTgsMi4yLDUuMTgsMGwzNS40OC0zNy4xN2MxLjU5LTEuMzgsMi4xNi0zLjYsMS40Mi01LjU3LTEuNjgtNi4wOS0zLjI0LTEyLjMtNC43OS0xOC4zOS0uNzQtMi4yNy0xLjIyLTQuNjItMS40Mi02Ljk5LDQuMyw1LjkzLDkuMDcsMTEuNTIsMTQuMjUsMTYuNzEsMS42OCwxLjY4LDIuNzIsMS42OCw0LjQsMGwzNC4zMi0zNS43NHExLjU1LTEuODEsMC00LjAxWm0tNzIuMjYsMTUuMTVjLTMuMTEtLjc4LTYuMDktMS41NS05LjE5LTIuNTktMS43OC0uMzQtMy42MSwuMy00Ljc5LDEuNjhsLTEyLjk1LDEzLjg2Yy0uNzYsLjg1LTEuNDUsMS43Ni0yLjA3LDIuNzJoLS42NWMxLjMtNS4zMSwyLjcyLTEwLjYyLDQuMDEtMTUuOGwxLjY4LTYuNzNjLjg0LTIuMTgsLjE1LTQuNjUtMS42OC02LjA5bC0xMi45NS0xNC4xMmMtLjY0LS40NS0xLjE0LTEuMDgtMS40Mi0xLjgxbDE5LjA0LDUuMTgsMi41OSwuNzhjMi4wNCwuNzYsNC4zMywuMTQsNS43LTEuNTVsMTIuOTUtMTQuMzhzLjc4LTEuMDQsMS42OC0xLjE3Yy0xLjgxLDYuNi0yLjk4LDE0LjEyLTUuNDQsMjAuNDYtMS4wOCwyLjk2LS4wOCw2LjI4LDIuNDYsOC4xNiw0LjI3LDQuMTQsOC4yOSw4LjU1LDEyLjk1LDEyLjk1LDAsMCwxLjMsLjkxLDEuNDIsMi4wN2wtMTMuMzQtMy42M1oiLz48L3N2Zz4=)](https://github.com/keep-starknet-strange)
+---
 
-</div>
+## Table of Contents
 
-> Art Peace Round 2 is live!
-> Check live stats on this cool [Dune Dashboard](https://dune.com/hessish/artpeace)
-> And go place some pixels and draw cool shit you mfer! ==> [art-peace.net](https://www.art-peace.net)
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Smart Contracts](#smart-contracts)
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Docker (Recommended)](#docker-recommended)
+  - [Local Development](#local-development)
+- [Configuration](#configuration)
+- [Components](#components)
+- [Contract Development](#contract-development)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
 
 ## Overview
 
-`art/peace` is a collaborative art game where users can place pixels on a large shared canvas and receive rewards for collaborating to build art. The game will run over X days, and end with a final snapshot of the board. The goal is to give users the feeling of collectively building on a highly responsive art canvas, which they can explore, interact with, and compete on.
+PixelStellar runs in seasonal rounds. Each round lasts a configurable number of days, ending with a final snapshot of the canvas that is permanently recorded on the Stellar blockchain. Users earn placement rights through:
 
-Some of the features include :
+- **Time-gated free pixels** — one free pixel per cooldown period (configurable, typically 5 minutes)
+- **Quest rewards** — extra pixels earned by completing daily and persistent quests
+- **Faction membership** — bonus placement capacity shared among faction members
+- **Community engagement** — liking NFTs rewards their creators
 
-- **Placing Pixels** : This will be the main user interaction, where every X minutes a user will be allowed to place a pixel onto the canvas.
-- **Quests** : Tasks to get extra pixels to place on-top of the one every X minutes.
-- **Voting** : In addition to the base colors, there will be a vote to add new colors to the palette every day.
-- **Templates** : Artwork templates used to help communities collaborate on an art piece. Bounties can be added to a template to incentivize creation.
-- **NFTs** : Mint NFTs from the canvas.
+---
 
-## Running
+## Features
 
-### Docker Run ( Recommended )
+| Feature | Description |
+|---|---|
+| **Pixel Placement** | Place coloured pixels on a large shared canvas with a per-user cooldown |
+| **Multi-World Canvas** | Multiple parallel canvases with independent configurations and colour palettes |
+| **Faction System** | Join factions to share bonus pixel allocations and collaborate on artwork |
+| **Daily Quests** | Time-limited tasks that award extra pixels on completion |
+| **Main Quests** | Persistent quests available throughout the entire game round |
+| **Color Voting** | Vote daily to add new colours to the active palette |
+| **Art Templates** | Community art guides with optional on-chain token bounties for completion |
+| **Canvas NFTs** | Mint rectangular sections of the canvas as on-chain NFTs with full metadata |
+| **Username Registry** | On-chain username store linking addresses to display names |
+| **Real-Time Updates** | WebSocket server broadcasts pixel placements to all connected clients instantly |
+
+---
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                         PixelStellar                            │
+├──────────────┬──────────────┬───────────────┬───────────────────┤
+│  Stellar     │   Go Backend │  Next.js 15   │  Flutter Mobile   │
+│  Soroban     │   (HTTP +    │  Frontend     │  (iOS / Android)  │
+│  Contracts   │   WebSocket) │               │                   │
+├──────────────┴──────────────┴───────────────┴───────────────────┤
+│              PostgreSQL          Redis (canvas cache)           │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### Data Flow
+
+1. Users submit pixel placements via the frontend (authenticated via Stellar wallet)
+2. The Next.js frontend calls the Soroban contracts directly (or via the backend relay)
+3. The Go backend indexes on-chain events and maintains a compressed canvas state in Redis
+4. All connected clients receive real-time updates over WebSocket
+5. PostgreSQL stores persistent analytics, quest state, and user stats
+
+---
+
+## Smart Contracts
+
+All contracts are written in Rust using the [Soroban SDK](https://soroban.stellar.org/docs).
+
+| Contract | Path | Description |
+|---|---|---|
+| `pixel_stellar` | `onchain/contracts/pixel_stellar/` | Main game contract — canvas, factions, quests, NFT, templates |
+| `canvas_factory` | `onchain/contracts/canvas_factory/` | Factory for deploying new canvas instances |
+| `canvas_nft` | `onchain/contracts/canvas_nft/` | NFT contract for minting canvas sections |
+| `username_store` | `onchain/contracts/username_store/` | Bidirectional address ↔ username registry |
+| `pixel_quest` | `onchain/contracts/quests/pixel_quest/` | Quest: place N pixels |
+| `rainbow_quest` | `onchain/contracts/quests/rainbow_quest/` | Quest: use N distinct colours in one day |
+| `template_quest` | `onchain/contracts/quests/template_quest/` | Quest: contribute to a template |
+| `nft_quest` | `onchain/contracts/quests/nft_quest/` | Quest: mint an NFT |
+| `hodl_quest` | `onchain/contracts/quests/hodl_quest/` | Quest: hold a minimum token balance |
+| `faction_quest` | `onchain/contracts/quests/faction_quest/` | Quest: place pixels as a faction member |
+| `vote_quest` | `onchain/contracts/quests/vote_quest/` | Quest: cast a daily colour vote |
+| `authority_quest` | `onchain/contracts/quests/authority_quest/` | Quest: granted by the host for off-chain tasks |
+| `username_quest` | `onchain/contracts/quests/username_quest/` | Quest: register a username |
+
+> **Note:** All contract functions are currently stubbed as detailed `// TODO` items with full implementation documentation. See [Contract Development](#contract-development) for how to contribute implementations.
+
+### Quest Interface
+
+Every quest contract exposes the same three-function interface:
+
+```rust
+fn get_reward(env: Env) -> u32;
+fn is_claimable(env: Env, user: Address, day_index: u32, calldata: Vec<Val>) -> bool;
+fn claim(env: Env, user: Address, calldata: Vec<Val>) -> u32;
+```
+
+The main `pixel_stellar` contract invokes `claim` via a cross-contract call and credits the returned pixel count to the user's balance.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+| Tool | Version | Purpose |
+|---|---|---|
+| [Docker](https://docs.docker.com/desktop/) | 24+ | Container orchestration |
+| [Docker Compose](https://docs.docker.com/compose/) | 2.20+ | Local stack management |
+| [Rust](https://www.rust-lang.org/tools/install) | 1.81+ | Soroban contract development |
+| [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools/cli/stellar-cli) | 21+ | Contract build, deploy, invoke |
+| [Node.js](https://nodejs.org/) | 20+ | Frontend development |
+| [Go](https://go.dev/) | 1.22+ | Backend development |
+
+### Docker (Recommended)
 
 ```bash
+# Clone the repository
+git clone https://github.com/your-org/pixel-stellar.git
+cd pixel-stellar
+
+# Copy and configure environment variables
+cp .env.example .env
+
+# Start the full stack
 docker compose up
 ```
 
-To stop the run use `Ctrl-C`.
+To stop: `Ctrl-C`
 
-For a complete reset of the state and rebuild of the containers use :
+Full reset (clears all state):
 
 ```bash
-# WARNING! This will clear the state (volumes) of all the DBs and the Devnet
 docker compose down --volumes
 docker compose build
+docker compose up
 ```
 
-### Local Run
+### Local Development
 
 ```bash
-# Must install all the dependencies first
-# Use npm install inside the `frontend` directory
-# Change the user on `configs/database.config.json` for postgres
+# Install all dependencies first (see dependencies.txt)
+# Configure postgres user in configs/database.config.json
+
 make integration-test-local
 ```
 
-To stop the run use `Ctrl-C`.
+---
 
-### Component Run
+## Configuration
 
-Each component can also be run individually, check the [Components](#Components) section below for more details.
+### Environment Variables
 
-## Build
+| Variable | Description | Default |
+|---|---|---|
+| `STELLAR_NETWORK` | Stellar network (`testnet` \| `mainnet`) | `testnet` |
+| `STELLAR_RPC_URL` | Soroban RPC endpoint | Testnet horizon |
+| `PIXEL_STELLAR_CONTRACT` | Deployed main contract address | — |
+| `CANVAS_FACTORY_CONTRACT` | Deployed canvas factory address | — |
+| `NEXT_PUBLIC_BACKEND_URL` | Backend API URL | `http://localhost:8080` |
+| `NEXT_PUBLIC_WEBSOCKET_URL` | WebSocket server URL | `ws://localhost:8083` |
+| `NEXT_PUBLIC_DEV_MODE` | Disable auth for local testing | `false` |
 
-### Docker Build ( Recommended )
+### Canvas Configuration
 
-```bash
-docker compose build
-```
+Canvas dimensions, colour palettes, and game timing are defined in `configs/canvas.config.json`. Key parameters:
 
-### Local Build
+- **Canvas size**: 1024 × 768 (configurable up to 1024 × 1024)
+- **Default colours**: 15 base colours
+- **Votable colours**: 25 colours eligible for daily community votes
+- **Pixel cooldown**: 5 minutes per user
 
-```bash
-make build
-```
-
-### Component Build
-
-Use the `make build-X` command for each corresponding component `X`. See the [Components](#Components) section below for more details.
+---
 
 ## Components
 
-- **Onchain:** [Starknet contract(s)](./onchain/) for trustless onchain interactions.
-- **Backend:** [Monolithic Go backend](./backend/) for managing requests, interactions, and DBs.
-- **Frontend:** [Reactjs application](./frontend/) for users to interact with.
-- **Indexer:** [Apibara indexer](./indexer/) for monitoring Starknet events and forwarding to the DBs.
-- **Postgres:** DB for storing general data used for analytics, frontend, and backend.
-- **Redis:** In memory DB used to store the compressed `Canvas` data for fast retrieval
-- **tests:** Integration tests for local, docker, ...
+| Component | Path | Technology | Purpose |
+|---|---|---|---|
+| **Contracts** | `onchain/` | Rust / Soroban | On-chain game logic |
+| **Backend** | `backend/` | Go 1.22 | HTTP API, WebSocket, event consumer |
+| **Frontend** | `frontend-next/` | Next.js 15, TypeScript | Primary user interface |
+| **Mobile** | `mobile/` | Flutter / Dart | iOS & Android app |
+| **Indexer** | `indexer/` | Go | Stellar horizon event indexer |
+| **Postgres** | `postgres/` | PostgreSQL 15 | Persistent analytics and state |
+| **Redis** | *(docker-compose)* | Redis 7 | Compressed canvas state cache |
+| **Infra** | `infra/` | Kubernetes / Helm | Production deployment charts |
 
-![art/peace diagram](./docs/diagrams/art-peace-diagram.png)
+---
 
-## Dependencies
+## Contract Development
 
-Its recommended to use `docker compose` when building and running, so the only dependencies would be [docker](https://docs.docker.com/desktop/) and [docker compose](https://docs.docker.com/compose/install/linux/)
+### Build
 
-However, it might be worth running only certain components for development/testing sometimes. Each component has various dependencies, check [dependencies.txt](./dependencies.txt) for more details.
+```bash
+cd onchain
+stellar contract build
+```
 
-## References
+### Test
 
-- [Diagrams](./docs/diagrams/)
-- [r/place technical document](https://www.redditinc.com/blog/how-we-built-rplace)
-- [Telegram](https://t.me/art_peace_starknet)
-- [OnlyDust](https://app.onlydust.com/p/artpeace)
+```bash
+cd onchain
+cargo test --features testutils
+```
 
-## Contributors ✨
+### Deploy to Testnet
 
-Thanks goes to these wonderful people. Follow the [contributors guide](https://github.com/keep-starknet-strange/art-peace/blob/main/CONTRIBUTING.md) if you'd like to take part.
+```bash
+stellar contract deploy \
+  --wasm target/wasm32-unknown-unknown/release/pixel_stellar.wasm \
+  --network testnet \
+  --source <your-keypair>
+```
 
-<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- prettier-ignore-start -->
-<!-- markdownlint-disable -->
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/b-j-roberts"><img src="https://avatars.githubusercontent.com/u/54774639?v=4?s=100" width="100px;" alt="Brandon R"/><br /><sub><b>Brandon R</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=b-j-roberts" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://adeyemi.vercel.app/"><img src="https://avatars.githubusercontent.com/u/47580934?v=4?s=100" width="100px;" alt="Adeyemi Gbenga"/><br /><sub><b>Adeyemi Gbenga</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=addegbenga" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://nodeguardians.io/character/98995858fd55"><img src="https://avatars.githubusercontent.com/u/122918260?v=4?s=100" width="100px;" alt="Tristan"/><br /><sub><b>Tristan</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=TAdev0" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Ayoazeez26"><img src="https://avatars.githubusercontent.com/u/44169294?v=4?s=100" width="100px;" alt="Abdulhakeem Abdulazeez Ayodeji"/><br /><sub><b>Abdulhakeem Abdulazeez Ayodeji</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Ayoazeez26" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/tekkac"><img src="https://avatars.githubusercontent.com/u/98529704?v=4?s=100" width="100px;" alt="Trunks @ Carbonable"/><br /><sub><b>Trunks @ Carbonable</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=tekkac" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/ptisserand"><img src="https://avatars.githubusercontent.com/u/544314?v=4?s=100" width="100px;" alt="ptisserand"/><br /><sub><b>ptisserand</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=ptisserand" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="http://mubarak23.github.io/"><img src="https://avatars.githubusercontent.com/u/7858376?v=4?s=100" width="100px;" alt="Mubarak Muhammad Aminu"/><br /><sub><b>Mubarak Muhammad Aminu</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=mubarak23" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/thomas192"><img src="https://avatars.githubusercontent.com/u/65908739?v=4?s=100" width="100px;" alt="0xK2"/><br /><sub><b>0xK2</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=thomas192" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://fishonsnote.medium.com/"><img src="https://avatars.githubusercontent.com/u/43862685?v=4?s=100" width="100px;" alt="Fishon Amos"/><br /><sub><b>Fishon Amos</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=fishonamos" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Xaxxoo"><img src="https://avatars.githubusercontent.com/u/51526246?v=4?s=100" width="100px;" alt="Xaxxoo"/><br /><sub><b>Xaxxoo</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Xaxxoo" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/manoahLinks"><img src="https://avatars.githubusercontent.com/u/100848212?v=4?s=100" width="100px;" alt="Mano.dev"/><br /><sub><b>Mano.dev</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=manoahLinks" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Otaiki1"><img src="https://avatars.githubusercontent.com/u/38711713?v=4?s=100" width="100px;" alt="Abdulsamad sadiq"/><br /><sub><b>Abdulsamad sadiq</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Otaiki1" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/raizo07"><img src="https://avatars.githubusercontent.com/u/81079370?v=4?s=100" width="100px;" alt="Agada Gabriel"/><br /><sub><b>Agada Gabriel</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=raizo07" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/abdulqaharu"><img src="https://avatars.githubusercontent.com/u/21007582?v=4?s=100" width="100px;" alt="Abdulqahar Usman"/><br /><sub><b>Abdulqahar Usman</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=abdulqaharu" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/aweolumidedavid"><img src="https://avatars.githubusercontent.com/u/49573727?v=4?s=100" width="100px;" alt="Awe Olumide David"/><br /><sub><b>Awe Olumide David</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=aweolumidedavid" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/kateberryd"><img src="https://avatars.githubusercontent.com/u/35270183?v=4?s=100" width="100px;" alt="Catherine Jonathan"/><br /><sub><b>Catherine Jonathan</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=kateberryd" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/EjembiEmmanuel"><img src="https://avatars.githubusercontent.com/u/83036156?v=4?s=100" width="100px;" alt="Emmaunuel Ejembi"/><br /><sub><b>Emmaunuel Ejembi</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=EjembiEmmanuel" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/CollinsC1O"><img src="https://avatars.githubusercontent.com/u/101604886?v=4?s=100" width="100px;" alt="CollinsC1O"/><br /><sub><b>CollinsC1O</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=CollinsC1O" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://codefred.me/"><img src="https://avatars.githubusercontent.com/u/118021171?v=4?s=100" width="100px;" alt="Alfred Emmanuel"/><br /><sub><b>Alfred Emmanuel</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Pycomet" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/princeibs"><img src="https://avatars.githubusercontent.com/u/64266194?v=4?s=100" width="100px;" alt="princeibs"/><br /><sub><b>princeibs</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=princeibs" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Oshioke-Salaki"><img src="https://avatars.githubusercontent.com/u/105825121?v=4?s=100" width="100px;" alt="Oshioke Salaki"/><br /><sub><b>Oshioke Salaki</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Oshioke-Salaki" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Calebux"><img src="https://avatars.githubusercontent.com/u/119738245?v=4?s=100" width="100px;" alt="Caleb "/><br /><sub><b>Caleb </b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Calebux" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Immanuelolivia1"><img src="https://avatars.githubusercontent.com/u/101520237?v=4?s=100" width="100px;" alt="Immanuelolivia"/><br /><sub><b>Immanuelolivia</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Immanuelolivia1" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/GoSTEAN"><img src="https://avatars.githubusercontent.com/u/63151237?v=4?s=100" width="100px;" alt="Stephanie Nwankwo"/><br /><sub><b>Stephanie Nwankwo</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=GoSTEAN" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Joy-Adah"><img src="https://avatars.githubusercontent.com/u/99573957?v=4?s=100" width="100px;" alt="Joy Adah"/><br /><sub><b>Joy Adah</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Joy-Adah" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Gift-Naomi"><img src="https://avatars.githubusercontent.com/u/149405096?v=4?s=100" width="100px;" alt="Na'omi Emmanuel Gift"/><br /><sub><b>Na'omi Emmanuel Gift</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Gift-Naomi" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/manlikeHB"><img src="https://avatars.githubusercontent.com/u/109147010?v=4?s=100" width="100px;" alt="Yusuf Habib"/><br /><sub><b>Yusuf Habib</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=manlikeHB" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/drspacemn"><img src="https://avatars.githubusercontent.com/u/16685321?v=4?s=100" width="100px;" alt="drspacemn"/><br /><sub><b>drspacemn</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=drspacemn" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/NueloSE"><img src="https://avatars.githubusercontent.com/u/124416278?v=4?s=100" width="100px;" alt="Emmanuel A Akalo"/><br /><sub><b>Emmanuel A Akalo</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=NueloSE" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/KeneePatel"><img src="https://avatars.githubusercontent.com/u/59523692?v=4?s=100" width="100px;" alt="Kenee Patel"/><br /><sub><b>Kenee Patel</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=KeneePatel" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/BillXJ"><img src="https://avatars.githubusercontent.com/u/91419841?v=4?s=100" width="100px;" alt="BillXJ"/><br /><sub><b>BillXJ</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=BillXJ" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Jemiiah"><img src="https://avatars.githubusercontent.com/u/160767568?v=4?s=100" width="100px;" alt="Jemiiah"/><br /><sub><b>Jemiiah</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Jemiiah" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/UmarSalihu"><img src="https://avatars.githubusercontent.com/u/56638850?v=4?s=100" width="100px;" alt="Umar I Salihu"/><br /><sub><b>Umar I Salihu</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=UmarSalihu" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/lfgtwo"><img src="https://avatars.githubusercontent.com/u/171595475?v=4?s=100" width="100px;" alt="lfg2"/><br /><sub><b>lfg2</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=lfgtwo" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/zintarh"><img src="https://avatars.githubusercontent.com/u/35270183?v=4?s=100" width="100px;" alt="Zintarh"/><br /><sub><b>Zintarh</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=zintarh" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Mystic-Nayy"><img src="https://avatars.githubusercontent.com/u/149405096?v=4?s=100" width="100px;" alt="Naomi"/><br /><sub><b>Naomi</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Mystic-Nayy" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/supreme2580"><img src="https://avatars.githubusercontent.com/u/100731397?v=4?s=100" width="100px;" alt="Supreme Labs"/><br /><sub><b>Supreme Labs</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=supreme2580" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/AbdelStark"><img src="https://avatars.githubusercontent.com/u/45264458?v=4?s=100" width="100px;" alt="A₿del ∞/21M"/><br /><sub><b>A₿del ∞/21M</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=AbdelStark" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/jjjike2021"><img src="https://avatars.githubusercontent.com/u/171845810?v=4?s=100" width="100px;" alt="jike"/><br /><sub><b>jike</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=jjjike2021" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/bloomingpeach"><img src="https://avatars.githubusercontent.com/u/177087057?v=4?s=100" width="100px;" alt="Rumia"/><br /><sub><b>Rumia</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=bloomingpeach" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/OkoliEvans"><img src="https://avatars.githubusercontent.com/u/95226065?v=4?s=100" width="100px;" alt="Okoli Evans"/><br /><sub><b>Okoli Evans</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=OkoliEvans" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Iwueseiter"><img src="https://avatars.githubusercontent.com/u/156322726?v=4?s=100" width="100px;" alt="Iwueseiter"/><br /><sub><b>Iwueseiter</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Iwueseiter" title="Code">💻</a></td>
-    </tr>
-    <tr>
-      <td align="center" valign="top" width="14.28%"><a href="https://soetandev.netlify.app/"><img src="https://avatars.githubusercontent.com/u/17912134?v=4?s=100" width="100px;" alt="Emmanuel Soetan"/><br /><sub><b>Emmanuel Soetan</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=Shoetan" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/EmmanuelAR"><img src="https://avatars.githubusercontent.com/u/54730752?v=4?s=100" width="100px;" alt="Emmanuel Agüero "/><br /><sub><b>Emmanuel Agüero </b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=EmmanuelAR" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/muheebyusufbaba1"><img src="https://avatars.githubusercontent.com/u/134698940?v=4?s=100" width="100px;" alt="Babs"/><br /><sub><b>Babs</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=muheebyusufbaba1" title="Code">💻</a></td>
-      <td align="center" valign="top" width="14.28%"><a href="https://github.com/adrianvrj"><img src="https://avatars.githubusercontent.com/u/111903096?v=4?s=100" width="100px;" alt="ADR!AN"/><br /><sub><b>ADR!AN</b></sub></a><br /><a href="https://github.com/keep-starknet-strange/art-peace/commits?author=adrianvrj" title="Code">💻</a></td>
-    </tr>
-  </tbody>
-  <tfoot>
-    <tr>
-      <td align="center" size="13px" colspan="7">
-        <img src="https://raw.githubusercontent.com/all-contributors/all-contributors-cli/1b8533af435da9854653492b1327a23a4dbd0a10/assets/logo-small.svg">
-          <a href="https://all-contributors.js.org/docs/en/bot/usage">Add your contributions</a>
-        </img>
-      </td>
-    </tr>
-  </tfoot>
-</table>
+### Implement a TODO
 
-<!-- markdownlint-restore -->
-<!-- prettier-ignore-end -->
+Each function in `onchain/contracts/pixel_stellar/src/lib.rs` (and the other contracts) contains:
 
-<!-- ALL-CONTRIBUTORS-LIST:END -->
+1. A `// TODO — Implementation` doc-comment with a numbered step-by-step guide
+2. Soroban-specific notes for storage access, cross-contract calls, and event emission
+3. A `todo!("function_name")` panic placeholder
 
-This project follows the [all-contributors](https://github.com/all-contributors/all-contributors) specification. Contributions of any kind welcome!
+To implement a function:
+
+1. Remove the `todo!()` call
+2. Follow the doc-comment steps
+3. Add a matching test in `onchain/contracts/pixel_stellar/tests/`
+4. Run `cargo test --features testutils` to verify
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the full contribution guide.
+
+---
+
+## Contributing
+
+Contributions are welcome. Please open an issue before submitting a large pull request.
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feat/my-feature`
+3. Commit your changes following [Conventional Commits](https://www.conventionalcommits.org/)
+4. Open a pull request against `main`
+
+---
+
+## License
+
+[MIT](./LICENSE)

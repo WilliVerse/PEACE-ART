@@ -1,0 +1,18 @@
+[package]
+name = "canvas-nft"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "ERC-721-style NFT contract for minting canvas sections as on-chain collectibles"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+testutils = ["soroban-sdk/testutils"]
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { version = "21.7.6", features = ["testutils"] }
