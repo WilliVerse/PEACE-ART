@@ -1,6 +1,6 @@
-# 🛠️ Contributing to art/peace 🛠️
+# 🛠️ Contributing to PixelStellar 🛠️
 
-Welcome, contributing to `art/peace` is easy!
+Welcome, contributing to `PixelStellar` is easy!
 
 1. Submit or comment your intent on an issue
 1. We will try to respond quickly
@@ -10,7 +10,7 @@ Welcome, contributing to `art/peace` is easy!
 
 ## Issue
 
-Project tracking is done via GitHub [issues](https://github.com/keep-starknet-strange/art-peace/issues).
+Project tracking is done via GitHub [issues](https://github.com/WilliVerse/PEACE-ART/issues).
 First look at open issues to see if your request is already submitted.
 If it is comment on the issue requesting assignment, if not open an issue.
 
@@ -35,7 +35,7 @@ code with `TODO(#ISSUE_NUM):`.
 
 Ensure your code is well formatted, well tested and well documented. A core contributor
 will review your work. Address changes, ensure ci passes,
-and voilà you're a `art/peace` contributor.
+and voilà you're a `PixelStellar` contributor.
 
 Markdown [linter](https://github.com/markdownlint/markdownlint?tab=readme-ov-file#markdown-lint-tool):
 
@@ -43,19 +43,19 @@ Markdown [linter](https://github.com/markdownlint/markdownlint?tab=readme-ov-fil
 mdl -s .github/linter/readme_style.rb README.md
 ```
 
-Scarb linter:
+Rust formatter and tests (from `onchain/`):
 
 ```bash
-scarb fmt
+cargo fmt
+cargo test --features testutils
 ```
 
 ## Additional Resources
 
-- [Cairo Book](https://book.cairo-lang.org/)
-- [Starknet Book](https://book.starknet.io/)
-- [Starknet Foundry Book](https://foundry-rs.github.io/starknet-foundry/)
-- [Starknet By Example](https://starknet-by-example.voyager.online/)
-- [Starkli Book](https://book.starkli.rs/)
+- [Soroban Docs](https://soroban.stellar.org/docs)
+- [Stellar Developer Docs](https://developers.stellar.org/)
+- [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools/cli/stellar-cli)
+- [The Rust Book](https://doc.rust-lang.org/book/)
 - [Syncing a Fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork)
 
 Thank you for your contribution!
